@@ -17,8 +17,10 @@ public class SecurityConfig {
 	    http
 	        .csrf(csrf -> csrf.disable())
 	        .authorizeHttpRequests(auth -> auth
+					// Autoriser Swagger UI et API docs
+					//.requestMatchers("/v3/api-docs/**", "/swagger-ui/**").permitAll()
 
-	            .requestMatchers("/api/books/**").hasAnyRole("USER", "ADMIN")
+					.requestMatchers("/api/books/**").hasAnyRole("USER", "ADMIN")
 
 	            .requestMatchers("/api/loans/**").hasAnyRole("USER", "ADMIN")
 
