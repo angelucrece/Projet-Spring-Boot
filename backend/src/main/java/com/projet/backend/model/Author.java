@@ -4,6 +4,8 @@ package com.projet.backend.model;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -24,6 +26,7 @@ public class Author {
 	 * L'ID de l'auteur, qui est la clé primaire de l'entité. Il est annoté avec @Id pour indiquer qu'il s'agit de la clé primaire et avec @GeneratedValue pour spécifier que sa valeur doit être générée automatiquement par la base de données.
 	 * L'annotation @Column est utilisée pour spécifier le nom de la colonne correspondante dans la table de la base de données.
 	 */
+	@Schema(description = "L'ID unique de l'auteur, généré automatiquement par la base de données.", example = "1")
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="id")
@@ -32,12 +35,14 @@ public class Author {
 	/**
 	 * name : Le nom de l'auteur, qui est un champ de type String. Il est annoté avec @Column pour spécifier le nom de la colonne correspondante dans la table de la base de données.
 	 */
+	@Schema(description = "Le nom de l'auteur, utilisé pour identifier et organiser les livres dans l'application.", example = "Antoine de Saint-Exupéry")
 	@Column(name="name")
 	private String name;
 	
 	/**
 	 * books : Une liste de livres associés à cet auteur. Elle est annotée avec @OneToMany pour indiquer qu'il s'agit d'une relation unidirectionnelle de type "un à plusieurs" avec l'entité Book, et avec @JsonIgnore pour éviter les boucles infinies lors de la sérialisation en JSON.
 	 */
+	@Schema(description = "Une liste de livres associés à cet auteur, représentée par une relation OneToMany avec l'entité Book. Cette	 relation permet d'associer plusieurs livres à un auteur spécifique dans l'application.", example = "[1, 2, 3]")
 	@OneToMany(mappedBy = "author")
 	@JsonIgnore
 	private List<Book> books;

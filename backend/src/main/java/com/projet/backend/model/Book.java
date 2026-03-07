@@ -1,5 +1,6 @@
 package com.projet.backend.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -21,6 +22,7 @@ import lombok.Setter;
 @Table(name="book")
 @Getter
 @Setter
+@Schema(description = "Représente un livre dans l'application, avec des informations telles que son titre, son ISBN, sa description, la quantité totale et disponible, ainsi que les relations avec les entités Author et Category. Cette classe est utilisée pour gérer les livres dans l'application.")	
 public class Book {
 	/**
 	 * L'ID du livre, qui est la clé primaire de l'entité. Il est annoté avec @Id pour indiquer qu'il s'agit de la clé primaire et avec @GeneratedValue pour spécifier que sa valeur doit être générée automatiquement par la base de données.
@@ -29,41 +31,48 @@ public class Book {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="id")
+	@Schema(description = "L'ID unique du livre, généré automatiquement par la base de données.", example = "1")
 	private Long id;
 	
 	/**
 	 * title : Le titre du livre, qui est un champ de type String. Il est annoté avec @Column pour spécifier le nom de la colonne correspondante dans la table de la base de données, et avec nullable = false pour indiquer que ce champ est obligatoire et ne peut pas être nul.	
 	 */
 	@Column(nullable = false)
+	@Schema(description = "Le titre du livre, utilisé pour identifier le livre dans l'application.", example = "Le Petit Prince")
 	private String title;
 	
 	/**
 	 * isbn : L'ISBN du livre, qui est un champ de type String. Il est annoté avec @Column pour spécifier le nom de la colonne correspondante dans la table de la base de données, avec unique = true pour garantir que chaque livre ait un ISBN unique, et avec nullable = false pour indiquer que ce champ est obligatoire et ne peut pas être nul.
 	 */
+	@Schema(description = "L'ISBN du livre, utilisé pour identifier de manière unique le livre dans l'application.", example = "978-3-16-148410-0")
 	@Column(unique = true)
 	private String isbn;
 	
 	/**
 	 * description : La description du livre, qui est un champ de type String. Il est annoté avec @Column pour spécifier le nom de la colonne correspondante dans la table de la base de données, et avec columnDefinition = "TEXT" pour indiquer que ce champ doit être stocké en tant que type de données TEXT dans la base de données, ce qui permet de stocker des descriptions plus longues que le type de données String par défaut.
 	 */
+	@Schema(description = "La description du livre, fournissant des informations supplémentaires sur le livre dans l'application.", example = "Un conte philosophique pour enfants écrit par Antoine de Saint-Exupéry.")
 	@Column(columnDefinition = "TEXT")
 	private String description;
 	
 	/**
 	 * totalQuantity : La quantité totale de ce livre disponible dans la bibliothèque, qui est un champ de type int. Il est annoté avec @Column pour spécifier le nom de la colonne correspondante dans la table de la base de données, et avec nullable = false pour indiquer que ce champ est obligatoire et ne peut pas être nul.
 	 */
+	@Schema(description = "La quantité totale de ce livre disponible dans la bibliothèque, utilisée pour gérer les stocks de livres dans l'application.", example = "10")	
 	@Column(name="total_quantity", nullable = false)
 	private int totalQuantity;
 	
 	/**
 	 * availableQuantity : La quantité disponible de ce livre dans la bibliothèque, qui est un champ de type int. Il est annoté avec @Column pour spécifier le nom de la colonne correspondante dans la table de la base de données, et avec nullable = false pour indiquer que ce champ est obligatoire et ne peut pas être nul.
 	 */
+	@Schema(description = "La quantité disponible de ce livre dans la bibliothèque, utilisée pour gérer les stocks de livres dans l'application.", example = "7")
 	@Column(name="available_quantity", nullable = false)
 	private int availableQuantity;
 	
 	/**
 	 * author : L'auteur du livre, qui est une relation de type "plusieurs à un" avec l'entité Author. Il est annoté avec @ManyToOne pour indiquer cette relation et avec @JoinColumn pour spécifier la colonne de jointure correspondante dans la table de la base de données.
 	 */
+	@Schema(description = "L'auteur du livre, représenté par une relation ManyToOne avec l'entité Author. Cette	 relation permet d'associer chaque livre à un auteur spécifique dans l'application.", example = "1")
 	@ManyToOne
 	@JoinColumn(name="author_id")
 	private Author author;
@@ -71,6 +80,7 @@ public class Book {
 	/**
 	 * category : La catégorie du livre, qui est une relation de type "plusieurs à un" avec l'entité Category. Il est annoté avec @ManyToOne pour indiquer cette relation et avec @JoinColumn pour spécifier la colonne de jointure correspondante dans la table de la base de données.
 	 */
+	@Schema(description = "La catégorie du livre, représentée par une relation ManyToOne avec l'entité Category. Cette relation permet d'organiser les livres en différentes catégories dans l'application.", example = "1")	
 	@ManyToOne
 	@JoinColumn(name="category_id")
 	private Category category;

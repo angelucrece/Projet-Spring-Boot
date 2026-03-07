@@ -3,6 +3,8 @@ package com.projet.backend.model;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -19,18 +21,22 @@ import lombok.Setter;
  */
 @Entity
 @Table(name = "category")
+@Schema(description = "Représente une catégorie de livres dans l'application, avec des informations telles que son nom. Cette classe est utilisée pour organiser les livres en différentes catégories dans l'application.")	
 @Getter
 @Setter
 public class Category {
 	
+	@Schema(description = "L'ID unique de la catégorie, généré automatiquement par la base de données.", example = "1")	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="id")
 	private Long id;
 	
+	@Schema(description = "Le nom de la catégorie, utilisé pour identifier et organiser les livres dans l'application.", example = "Science Fiction")	
 	@Column(name="name")
 	private String name;
 	
+	@Schema(description = "Une liste de livres associés à cette catégorie, représentée par une relation OneToMany avec l'entité Book. Cette relation permet d'organiser les livres en différentes catégories dans l'application.", example = "[1, 2, 3]")
 	@OneToMany(mappedBy = "category")
 	@JsonIgnore
 	private List<Book> books;

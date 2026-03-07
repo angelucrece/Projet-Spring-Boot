@@ -1,5 +1,6 @@
 package com.projet.backend.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -18,10 +19,12 @@ import lombok.Setter;
  */
 @Entity
 @Table(name="role")
+@Schema(description = "Représente un rôle dans l'application, avec des informations telles que son nom. Cette classe est utilisée pour gérer les rôles et les permissions des utilisateurs dans l'application.")	
 //@Getter
 //@Setter
 public class Role {
 	
+	@Schema(description = "L'ID unique du rôle")
 	public Long getId() {
 		return id;
 	}

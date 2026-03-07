@@ -18,6 +18,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  * Cette classe représente l'entité User dans le modèle de données de l'application.
@@ -27,28 +28,35 @@ import lombok.Setter;
  */
 @Entity
 @Table(name = "users")
+@Schema(description = "Représente un utilisateur de l'application, avec des informations telles que son nom, son mot de passe, sa date de création et son rôle. Cette classe implémente l'interface UserDetails de Spring Security pour permettre l'intégration avec les fonctionnalités de sécurité de Spring Security.")
 //@Getter
 //@Setter
 public class User implements UserDetails{
 
+	@Schema(description = "L'identifiant unique de l'utilisateur, généré automatiquement par la base de données.", example = "1")
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="id")
 	private Long id;
 	
+	@Schema(description = "Le nom de l'utilisateur, utilisé pour l'authentification et l'identification dans l'application.", example = "john")
 	@Column(name="name", nullable = false)
 	private String name;
 	
+	@Schema(description = "Le mot de passe de l'utilisateur, utilisé pour l'authentification dans l'application.", example = "password123")
 	@Column(nullable = false)
 	private String password;
 	
+	@Schema(description = "La date de création du compte utilisateur, indiquant quand l'utilisateur a été enregistré dans l'application.", example = "2024-01-01")	
 	@Column(name="created_at")
 	private LocalDate createdAt;
 	
+	@Schema(description = "Le rôle de l'utilisateur, qui définit les autorisations et les privilèges de l'utilisateur dans l'application. Cette relation est établie avec l'entité Role, permettant de gérer les rôles et les permissions des utilisateurs de manière flexible.")
 	@ManyToOne
 	@JoinColumn(name="role_id")
 	private Role role;
 
+	
 	public Long getId() {
 		return id;
 	}
