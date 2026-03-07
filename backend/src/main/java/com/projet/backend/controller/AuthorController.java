@@ -9,7 +9,6 @@ import java.util.Optional;
 /**
  * @author SIMO LUCRECE
  * @version 1.0
- * @since 2024-06-01
  * Cette classe est un contrôleur REST pour gérer les opérations liées aux auteurs. 
  * Elle utilise les annotations Spring pour définir les points de terminaison de l'API et les méthodes HTTP associées.
  * Les méthodes de ce contrôleur permettent de récupérer tous les auteurs, 

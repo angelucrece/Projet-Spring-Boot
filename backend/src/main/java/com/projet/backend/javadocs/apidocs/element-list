@@ -1,0 +1,8 @@
+com.projet.backend
+com.projet.backend.controller
+com.projet.backend.dto
+com.projet.backend.exception
+com.projet.backend.model
+com.projet.backend.repository
+com.projet.backend.security
+com.projet.backend.service

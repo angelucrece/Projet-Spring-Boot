@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"com.projet.backend"},{"l":"com.projet.backend.controller"},{"l":"com.projet.backend.dto"},{"l":"com.projet.backend.exception"},{"l":"com.projet.backend.model"},{"l":"com.projet.backend.repository"},{"l":"com.projet.backend.security"},{"l":"com.projet.backend.service"}];updateSearchResults();

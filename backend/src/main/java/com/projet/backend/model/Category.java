@@ -12,7 +12,11 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
-
+/**
+ * Cette classe représente l'entité Category dans le modèle de données de l'application.
+ * Elle est annotée avec @Entity pour indiquer qu'il s'agit d'une entité JPA et avec @Table pour spécifier le nom de la table correspondante dans la base de données.
+ * La classe contient des champs pour l'ID de la catégorie et son nom, ainsi que la relation avec l'entité Book, et les getters et setters correspondants.
+ */
 @Entity
 @Table(name = "category")
 @Getter

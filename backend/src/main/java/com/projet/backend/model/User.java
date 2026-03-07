@@ -19,6 +19,12 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * Cette classe représente l'entité User dans le modèle de données de l'application.
+ * Elle est annotée avec @Entity pour indiquer qu'il s'agit d'une entité JPA et avec @Table pour spécifier le nom de la table correspondante dans la base de données.
+ * La classe contient des champs pour l'ID de l'utilisateur, son nom, son mot de passe, la date de création du compte, la relation avec l'entité Role, ainsi que les getters et setters correspondants.
+ * De plus, la classe implémente l'interface UserDetails de Spring Security, ce qui permet d'intégrer la gestion des utilisateurs avec les fonctionnalités de sécurité de Spring Security. Les méthodes de l'interface UserDetails sont implémentées pour fournir les informations nécessaires à l'authentification et à l'autorisation des utilisateurs dans l'application.
+ */
 @Entity
 @Table(name = "users")
 //@Getter
